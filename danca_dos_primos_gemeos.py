@@ -160,36 +160,3 @@ print("50        | 71.4278             |", round(p_n50, 4))
 # Caso 5: n = 100, recuperando diretamente da frequencia f = 8906.0215 Hz (com f0 = 55 Hz)
 p_n100 = recuperar_primo_da_frequencia(100, 8906.0215, 55.0, 3800.0)
 print("100       | f = 8906.02 Hz      |", round(p_n100, 4))
-
-def comparar_com_escala_diatonica(frequencia_hz, f0):
-    # Graus da escala diatonica menor natural partindo de La (0, 2, 3, 5, 7, 8, 10 semitons)
-    graus_semitons = [0, 2, 3, 5, 7, 8, 10]
-    nomes_diatonicos = ["La (I)", "Si (II)", "Do (III)", "Re (IV)", "Mi (V)", "Fa (VI)", "Sol (VII)"]
-    ln_2 = calcular_ln(2.0)
-
-    # Calcula distancia total em semitons a partir de f0
-    semitons = 12.0 * (calcular_ln(frequencia_hz / f0) / ln_2)
-    oitava = int(semitons // 12.0)
-    resto_oitava = semitons - (float(oitava) * 12.0)
-
-    # Procura o grau diatonico mais proximo dentro da oitava
-    melhor_indice = 0
-    menor_distancia = 100.0
-    i = 0
-    while i < 7:
-        dist = resto_oitava - float(graus_semitons[i])
-        if dist < 0.0:
-            dist_abs = -dist
-        else:
-            dist_abs = dist
-        if dist_abs < menor_distancia:
-            menor_distancia = dist_abs
-            melhor_indice = i
-            desvio_final = dist * 100.0
-        i = i + 1
-
-    print("   -> Grau Diatonico mais proximo:", nomes_diatonicos[melhor_indice], "Oitava", oitava, "| Desvio:", round(desvio_final, 1), "cents")
-
-# Exemplo de uso com o Caso 4 do seu codigo (n = 50, P = 71.4278165826):
-freq_50 = 27.5 * 71.4278165826
-comparar_com_escala_diatonica(freq_50, 27.5)
